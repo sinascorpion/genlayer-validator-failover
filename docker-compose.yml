@@ -1,0 +1,18 @@
+services:
+  haproxy:
+    image: haproxy:2.9-alpine
+    container_name: genlayer-validator-proxy
+    network_mode: host
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    restart: unless-stopped
+
+  failover-daemon:
+    image: python:3.11-slim
+    container_name: genlayer-failover-daemon
+    network_mode: host
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "pip install -q pyyaml requests && python failover_daemon.py --config config.yaml"
+    restart: unless-stopped

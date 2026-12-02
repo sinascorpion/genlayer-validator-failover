@@ -1,0 +1,6 @@
+primary_rpc: "http://127.0.0.1:4001/api"
+standby_rpc: "http://127.0.0.1:4002/api"
+check_interval_sec: 2
+failure_threshold: 3
+max_block_lag: 5
+alert_webhook_url: ""
